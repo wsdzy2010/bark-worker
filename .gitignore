@@ -1,4 +1,4 @@
 .wrangler
 .vscode
 node_modules
-.DS_Store
+.DS_Store.dev.vars
