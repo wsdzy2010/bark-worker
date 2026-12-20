@@ -1,6 +1,13 @@
+import { applySecurity } from './security.js'
+
 export default {
     async fetch(request, env, ctx) {
-        return await handleRequest(request, env, ctx)
+        // Every request passes the security layer first; see security.js.
+        const decision = await applySecurity(request, env)
+        if (decision.response) {
+            return decision.response
+        }
+        return await handleRequest(decision.request, decision.env, ctx)
     }
 }
 
@@ -343,6 +350,21 @@ class Handler {
                     status: 400,
                     headers: {
                         'content-type': 'application/json'
+                    }
+                })
+            }
+
+            // The lookup below ignores punctuation in a key but the save does not,
+            // so a key with extra characters would be stored as a new row.
+            if (key && !/^[A-Za-z0-9]{1,64}$/.test(key)) {
+                return new Response(JSON.stringify({
+                    'code': 400,
+                    'message': 'device key is invalid',
+                    'timestamp': util.getTimestamp(),
+                }), {
+                    status: 400,
+                    headers: {
+                        'content-type': 'application/json',
                     }
                 })
             }

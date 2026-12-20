@@ -2,6 +2,9 @@
     <h1 align="center">Bark-Worker</h1>
 </p>
 
+> [!IMPORTANT]
+> 这是私人加固版，默认拒绝一切请求，必须先按 [SECURITY.md](SECURITY.md) 设置 `PATH_SECRET` 和 `BASIC_AUTH` 才能使用。下面是上游的原始说明，其中关于 `ROOT_PATH`、`ALLOW_NEW_DEVICE`、网址推送和 MCP 的内容在这个版本里不适用。
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 **[English](README.md)** | 中文文档

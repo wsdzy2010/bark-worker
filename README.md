@@ -2,6 +2,9 @@
     <h1 align="center">Bark-Worker</h1>
 </p>
 
+> [!IMPORTANT]
+> This is a private hardened copy. It refuses every request until `PATH_SECRET` and `BASIC_AUTH` are set as described in [SECURITY.md](SECURITY.md). The upstream text below about `ROOT_PATH`, `ALLOW_NEW_DEVICE`, URL pushes and MCP does not apply to this copy.
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 English | **[中文文档](README.zh.md)**

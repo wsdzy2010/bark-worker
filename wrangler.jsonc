@@ -8,6 +8,8 @@
     "observability": {
         "enabled": true
     },
+    // Only the main workers.dev address is served; no per-version preview URLs.
+    "preview_urls": false,
     "d1_databases": [
         {
             "binding": "database",
@@ -15,12 +17,17 @@
             "database_id": "31169ff0-c7f0-45ab-97e2-9812f400a434"
         }
     ],
+    // Keep what is set in the Cloudflare dashboard (REGISTER_UNTIL) across deploys.
     "keep_vars": true,
     "vars": {
-        "ALLOW_NEW_DEVICE": "true",
         "ALLOW_QUERY_NUMS": "true",
-        "ROOT_PATH": "/",
-        // "DATABASE_INITIALIZED_FLAG": "true",
-        // "BASIC_AUTH": "",
+        // Hosts a notification may link to (url / icon / image), comma separated.
+        // Empty means notifications are text only.
+        "ALLOWED_LINK_HOSTS": ""
+        // Set in the Cloudflare dashboard, never here (this repository may be public):
+        //   PATH_SECRET     (Secret)   random path, at least 24 characters
+        //   BASIC_AUTH      (Secret)   user:password, password at least 16 characters
+        //   REGISTER_UNTIL  (Text)     e.g. 2026-12-23T00:00:00Z, only while adding a phone
+        // See SECURITY.md.
     }
 }
